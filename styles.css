@@ -1,0 +1,668 @@
+/* quitamos los estilos por defecto del navegador*/
+* { /* con el selector ¨* universal*/
+  margin: 0; /*margen*/
+  padding: 0; /*espacio interior*/
+  box-sizing: border-box;
+  /*usamos esta propiedad para incluir el padding en nuestra pagina*/
+}
+/*usamos el selector root que es la raiz del documento (elemento html de la pagina)*/
+:root {
+  /*declaramos nuestras variables css y le asignamos nombres*/
+  --azul-barca: #004d98;
+  --rojo-barca: #a50044;
+  --azul-oscuro: #00285e;
+  --dorado: #fdb913;
+  --gris-oscuro: #1a1a1a;
+  --gris-medio: #2a2a2a;
+}/*le ponemos estilos a nuestro cuerpo (la parte visible de nuestra pagina) */
+body {
+  font-family: sans-serif; /*damos estilo nuestro tipo de fuente*/
+  background: linear-gradient(135deg, var(--rojo-barca) 0%, var(--azul-barca) 100%); /* el linear-gradient para  el fondo darle un degradado  de los colores que guardamos */ /*aplicamos nuestras variables declaradas*/
+  min-height: 100vh;  /*darle un alto minimo*/
+  color: white;  /*darle color al texto*/
+  overflow-x: hidden; /*evitar que salga el scroll horizontal (mover contenido que no cabe en la pantalla). */
+}
+/* 1ERA PARTE (color de fondo de mi pagina)*/ /* le ponemos estilo a la nuestra barra navegacion */
+nav.navbar.navbar-dark { /*estilos a la etiqueta nav con sus clases navbar y navba-dark*/
+  background: black;
+  padding: 1rem 0;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3); /*le da un efecto de elevacion*/
+} 
+.nav-logo { /*le ponemos estilos al logo*/
+  width: 40px;  /*ancho del logo*/
+  height: 40px; /*alto del logo*/
+  object-fit: contain; /*con esto hacemos que logo se muestre completo y sin fallos dentro de sus dimensiones. */
+}
+.logo {
+  font-size: 1.8rem; /*tamaño de letra */
+  font-weight: 800;/*negrita*/
+  color:var(--dorado); /* color al texto barcelink*/
+  letter-spacing: 2px;
+}
+/* nav=navgeacion */
+nav.navbar.navbar-dark .navbar-nav .nav-link {
+  color: white;
+  font-weight: 600;
+  margin: 0 10px;
+  padding: 8px 20px;
+  border-radius: 25px;
+}
+nav.navbar.navbar-dark .navbar-nav .nav-link:hover {
+  color: white;
+  background: black;
+  transform: translateY(-2px); /*mueve el elemento 2 px hacia arriba. */
+}
+nav.navbar.navbar-dark .navbar-nav .nav-link.active {
+  background: linear-gradient(45deg, var(--azul-barca), var(--rojo-barca));
+  box-shadow: 0 4px 15px rgba(0, 77, 152, 0.4);
+}
+/* 2 PARTE (EL ESTILO A NUESTRA NAVEGACION) , EL COLOR DE FONDO DE LA NAVEGACION NEGRO , EL LOGO .*/
+.main-container { /* le damos  estilos a nuestro contendor principal*/
+  margin-top: 80px;  /* un margne maxim de 80*/
+  min-height: calc(100vh - 80px);  /*calc() para hacer operaciones matematicaa en nuestro CSS.
+  /*definimos una altura minima*/
+}
+/* estilo a nuestra seccion de Partidos */
+.partidos-section {
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px); /*aplicamos un desenfoque ligerito*/
+}
+.encabezado-de-partidos {
+  margin-bottom: 30px;
+}
+.tituloprincipal {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: var(--dorado);
+}
+/*  3 PARTE : ESTILOS A NUESTROS PARTIDOS , PARTE QUE DIVIDIMOS EN 2 NUESTRA PAGINA  */
+.subtitulo {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7); 
+  font-weight: 400;
+}
+/* el scroll de partidos */
+.partidos-scroll {
+  max-height: calc(100vh - 250px); /*definimos una altura maxima*/
+  overflow-y: auto;   /*para que nuestro contenido se desplaze verticalmente*/
+  padding-right: 15px;
+}
+/* tarjeta de partido */
+.partido-card {
+  background: linear-gradient(135deg, rgba(0, 77, 152, 0.3), rgba(165, 0, 68, 0.3));
+  border-radius: 20px; /*redondeamos el borde de la imagen*/
+  padding: 25px;
+  margin-bottom: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+.partido-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  border-color: var(--dorado);
+  /*aplicamos el color del borde a dorado*/
+}
+.encabezado-partido {
+  display: flex;  /*Usamos Flexbox para organizar los logos y nombres de los equipos.*/
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.competicion {
+  background: var(--dorado);
+  color: var(--azul-oscuro);
+  padding: 5px 15px;
+  border-radius: 20px;
+  /*redondeamos el borde de la imagen*/
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.fecha {
+  font-weight: 600;
+  color: white; /* color al texto de las fechas de los partidos*/
+}
+.partidos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+.equipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+.logo-de-equipo{
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+.nombre-de-equipo {
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+}
+.vs {
+  font-weight: 800;
+  /*le aplicamos negrita al texto*/
+  font-size: 1.5rem;
+  color: var(--dorado); /*color a texto versus="vs"*/
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+/* boton reservar */
+.btn-reservar {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(45deg, var(--azul-barca), var(--azul-oscuro));
+  color: white; /* color al texto "reservar"*/
+  border-radius: 12px;
+  font-weight: 700; /*redondeamos el borde de la imagen*/
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 77, 152, 0.4);
+}
+.btn-reservar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 77, 152, 0.6);
+  /*para aumentar la sombra*/
+}
+/* 4 PARTE : DAMOS ESTILOS A CADA PARTIDO DEL BARCELONA Y AL BOTON DE RESERVAR*/
+.estadio-section { /* Sección del Estadio */ 
+  position: relative;
+  overflow: hidden;
+}
+.contenedor-estadio-jugador {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  /*oculta cualquier contenido que sobresalga de sus limites visibles*/
+}
+.estadio-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /*hace que una imagen o video se ajuste para llenar todo el espacio*/
+  filter: brightness(0.7);
+  /*oscurece la imagen 70 de su brillo original*/
+}
+.imagenes-principales
+{
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+  width: 80%;
+  color:var(--dorado);
+  font-size: 1.8rem;
+  /*tamaño de letra */
+  font-weight: 800;
+  /*negrita*/
+}
+.estadio-overlay h2 {
+  font-size: 3rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+  margin-bottom: 10px;
+}
+.estadio-overlay p {
+  font-size: 1.3rem;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  font-weight: 600;
+}
+/* 5 PARTE : LE DAMOS ESTILOS AL ESTADIO */
+/* estilos al modal */
+.modal-content {
+  background: linear-gradient(135deg, var(--gris-oscuro), var(--gris-medio));
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  /*redondeamos el borde de la imagen*/
+  color: white;
+}
+.modal-header { /* la linea que divide el partido con la fecha */
+  border-bottom: 2px solid var(--dorado);
+  padding: 20px 30px;
+}
+.modal-title {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.modal-body {
+  padding: 30px;
+}
+.partido-info-modal p {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+.tipo-entrada-section {
+  margin: 25px 0;
+}
+.tipo-entrada-section h6 {
+  font-weight: 700;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: var(--dorado); /*color dorado al texto tipo de entrada*/
+}
+.opciones-de-entradas {
+  display: flex;
+  /* podemos organizar los elementos en filas*/
+  flex-direction: column;
+  gap: 12px;
+  /*agregamos un espacio de 12px*/
+}
+.eleccion-de-entrada {
+  position: relative;
+}
+.eleccion-de-entrada label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;  /*redondeamos el borde de la imagen*/
+  cursor: pointer; /* cuando el usuario acerca su mosue , le sale la manito para que sepa que puede presionarla*/
+  transition: all 0.3s ease;
+}
+.eleccion-de-entrada [type="radio"]:checked+label {
+  background: linear-gradient(45deg, var(--azul-barca), var(--azul-oscuro));
+  border-color: var(--dorado);
+  box-shadow: 0 4px 15px yellow; /* brilla con el color amarillo cuando eliges un tipo de entrdad*/
+}
+.entrada-nombre {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.precio-de-entrada{
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--dorado); /* color al precio de las entradas*/
+}
+.seccion-cantidad {
+  margin: 25px 0;
+}
+.seccion-cantidad label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  color: var(--dorado);
+}
+.seccion-cantidad input {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  /*redondeamos el borde de la imagen*/
+  color: white; /* color a la cantidad de entradas */
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.seccion.total {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(253, 185, 19, 0.1);
+  border: 2px solid var(--dorado); /* color al borde donde esta el total para pagar*/
+  border-radius: 12px;
+  text-align: center;
+}
+.seccion.total h6 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.seccion.total span {
+  color: var(--dorado); /* color total a pagar */
+  font-size: 1.8rem;
+}
+.modal-footer {
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 30px;
+}
+.modal-footer .btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color:white; /* color al texto cancelar*/
+  font-weight: 600;
+  padding: 10px 25px;
+  border-radius: 10px;
+  /*redondeamos el borde de la imagen*/
+}
+.modal-footer .btn-primary {
+  background: linear-gradient(45deg, var(--azul-barca), var(--azul-oscuro));
+  border: none;
+  font-weight: 700;
+  padding: 10px 30px;
+  border-radius: 10px; /*redondeamos el borde de la imagen*/
+  box-shadow: 0 4px 15px rgba(0, 77, 152, 0.4);
+}
+/* Pagina de Reservas */
+.seccion-de-reservas {
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+}
+.reservas-header {
+  margin-bottom: 30px;
+}
+.reservas-scroll {
+  max-height: calc(100vh - 250px);
+  overflow-y: auto;
+  padding-right: 15px;
+}
+.reservas-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.reservas-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.reservas-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--azul-barca), var(--rojo-barca));
+  border-radius: 10px;
+}
+/* Mi Tabla de Reservas */
+.tabla-reservas {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  margin-bottom: 30px;
+}
+.tabla-reservas thead th {
+  background: linear-gradient(45deg, var(--azul-oscuro), var(--azul-barca));
+  padding: 15px;
+  text-align: left;
+  font-weight: 700;
+  color: white;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.tabla-reservas thead th:first-child {
+  border-radius: 12px 0 0 12px;
+}
+.tabla-reservas thead th:last-child {
+  border-radius: 0 12px 12px 0;
+}
+.tabla-reservas tbody tr {
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+.tabla-reservas tbody tr:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+.tabla-reservas tbody td {
+  padding: 20px 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tabla-reservas tbody tr td:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px 0 0 12px;
+}
+.tabla-reservas tbody tr td:last-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0 12px 12px 0;
+}
+.mini-partidos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.logo-de-equipo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.nombre-partido {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+/* Badges (el color del tipo de entrada que reservamos ) */
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.badge-normal {
+  background: linear-gradient(45deg, #28a745, #20c997); /*color al fondo de tipo de entrada normal*/
+  color: white;  /* color que contiene al texto */
+}
+.badge-premium {
+  background: linear-gradient(45deg, #6f42c1, #e83e8c); /*color al fondo de tipo de entrada normal*/
+  color: white;
+  /* color del texto */
+}
+.badge-vip {
+  background: linear-gradient(45deg, var(--dorado), #ff9800); /*color al fondo de tipo de entrada normal*/
+  color: white;
+}
+/* PARTE 6 : DARLE ESTILOS A NUESTRA SECCION DE PARTIDOS , FEHCA , ETC , COLORES AL TIPO DE ENTRADA EJEMPPLO  VIP , DORADO.*/
+.btn-cancelar { /* Boton Cancelar */
+  padding: 8px 16px;
+  background: linear-gradient(45deg, #dc3545, #c82333); /*color al fondo del boton cancelar*/
+  color: white; /* color al texto cancelar*/
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+.btn-cancelar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+}
+/* Resumen */
+.resumen-section {
+  margin: 30px 0;
+}
+.resumen-card {
+  background: linear-gradient(135deg, rgba(0, 77, 152, 0.3), rgba(165, 0, 68, 0.3));
+  /* le damos color al div que contiene a resumen*/
+  border-radius: 15px;
+  padding: 25px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+.resumen-card h5 {
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  color: var(--dorado);
+  /* color al texto "resumen" */
+}
+.resumen-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.resumen-item:last-child {
+  border-bottom: none;
+}
+.resumen-item.total {
+  font-size: 1.2rem;
+  padding-top: 20px;
+  margin-top: 10px;
+  border-top: 2px solid var(--dorado);
+  /* le damos el color dorado a la linea que va antes del total a pagar*/
+  border-bottom: none;
+}
+.resumen-item.total strong {
+  color: var(--dorado);
+  font-size: 1.5rem;
+}
+/* ACCION DE CANCELAR TODAS NUESTRAS ENTRADAS */
+.accion-de-cancelartodaslasentradas {
+  margin-top: 25px;
+}
+.btn-cancelar-todas {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(45deg, #dc3545, #bd2130); /*estilo al fondo de cancerlar todas las reservas*/
+  color: white; /* color al texto de cancelar todas las resrvas*/
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+}
+.btn-cancelar-todas:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(220, 53, 69, 0.6);
+}
+/* Nuestro Responsive , usando media queries para tener nuestra pagina adaptable a los dispositivoss moviles o tablets , podemos usar max-width y  min-width  */
+/* el max-width nos indicara cual va ser el valor maximo que va tener para que se aplique el estilo dentro de nuestra media , las media son como las condicionales como if , else*/
+/* Nuestro responsive PARA TABLETS Y MENORES (menor a 992px) */
+@media (max-width: 991px) {
+  .estadio-section {
+    display: none !important; /* Ocultar completamente la sección del estadio */
+  }
+  /* Las secciones de partidos y reservas ocupan todo el ancho */
+  .partidos-section,
+  .seccion-de-reservas {
+   width: 100% !important;
+   max-width: 100% !important;
+   flex: 0 0 100% !important;
+  }
+  .tituloprincipal{
+    font-size: 2.5rem;
+  }
+  .logo {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 768px) {
+  .main-container {
+    margin-top: 70px;
+  }
+  .partidos-section,
+  .seccion-de-reservas {
+    padding: 20px 15px;
+  }
+  .subtitulo {
+    font-size: 0.95rem;
+  }
+  /* Hacer que los partidos se vean  en nuestro responsive verticalmente */
+  .partidos {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .vs {
+    transform: rotate(90deg);
+    margin: 10px 0;
+  }
+  /* Ajustar tamaños de logos  de los equipoa*/
+  .logo-de-equipo {
+    width: 50px;
+    height: 50px;
+  }
+  /* Tabla más compacta */
+  .tabla-reservas {
+    font-size: 0.85rem;
+  }
+  .tabla-reservas thead th,
+  .tabla-reservas tbody td {
+    padding: 10px 8px;
+  }
+  /* Botones más pequeños */
+  .btn-reservar {
+    font-size: 1rem;
+    padding: 10px;
+  }
+}
+@media (max-width: 576px) {/* RESPONSIVE PARA MÓVILES (menor a 576px) */
+  /* Navbar más compacto */
+  nav.navbar.navbar-dark {
+    padding: 0.5rem 0;
+  }
+  .navbar-brand {
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+  .nav-logo {
+    width: 30px;
+    height: 30px;
+  }
+  .logo {
+    font-size: 1.2rem;
+  }
+  /* Contenido principal */
+  .main-container {
+    margin-top: 60px;
+  }
+  .partidos-section,
+  .seccion-de-reservas {
+    padding: 15px 10px;
+  }
+  .tituloprincipal {
+    font-size: 1.8rem;
+  }
+  .subtitulo {
+    font-size: 0.9rem;
+  }
+  /* Tarjetas de partido más compactas */
+  .partido-card {
+    padding: 20px 15px;
+  }
+  .logo-de-equipo {
+    width: 45px;
+    height: 45px;
+  }
+  .nombre-de-equipo {
+    font-size: 0.85rem;
+  }
+  .competicion {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+  }
+  .fecha {
+    font-size: 0.85rem;
+  }
+  /* Modal más compacto */
+  .modal-body {
+    padding: 20px 15px;
+  }
+  .modal-title {
+    font-size: 1.2rem;
+  }
+  /* Tabla responsive */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* ponemos el scroll suave  */
+  }
+  .tabla-reservas {
+    min-width: 600px;
+  }
+  /* Resumen mas compacto */
+  .resumen-card {
+    padding: 20px 15px;
+  }
+  .resumen-card h5 {
+    font-size: 1.1rem;
+  }
+  .resumen-item {
+    font-size: 0.9rem;
+  }
+}
+/* ocultar scroll en moviles y mantener su funcionalidad */
+@media (max-width: 768px) {
+  .partidos-scroll::-webkit-scrollbar,
+  .reservas-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+}
